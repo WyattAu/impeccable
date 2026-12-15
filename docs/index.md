@@ -1,0 +1,24 @@
+# impeccable documentation
+
+Generated index (2026-12-15): entry points for this directory.
+
+- [BUNDLE-SIGNING](BUNDLE-SIGNING.md)
+- [CLI-CONTRACT](CLI-CONTRACT.md)
+- [COMP-FIDELITY](COMP-FIDELITY.md)
+- [COMP-GATE-INTEGRITY](COMP-GATE-INTEGRITY.md)
+- [CURSOR-PLUGIN](CURSOR-PLUGIN.md)
+- [DEVELOP](DEVELOP.md)
+- [ENGINE](ENGINE.md)
+- [HARNESSES](HARNESSES.md)
+- [LIVE-REWRITE-PLAN](LIVE-REWRITE-PLAN.md)
+- [NATIVE-CAPTURE](NATIVE-CAPTURE.md)
+- [PLAN-REVIEW](PLAN-REVIEW.md)
+- [PORTING-GUIDE](PORTING-GUIDE.md)
+- [RELEASE-4.4.0](RELEASE-4.4.0.md)
+- [REVIEW-4.4.0-READINESS](REVIEW-4.4.0-READINESS.md)
+- [RUNTIME-ENV](RUNTIME-ENV.md)
+- [STYLE](STYLE.md)
+- [VSCODE-EXTENSION](VSCODE-EXTENSION.md)
+- [WINDOWS-SIGNING](WINDOWS-SIGNING.md)
+- [adr-live-variant-mode](adr-live-variant-mode.md)
+- [openai-plugin-submission](openai-plugin-submission.md)
