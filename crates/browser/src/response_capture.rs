@@ -2,9 +2,10 @@
 use base64::Engine;
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
+use units::limits;
 
-pub(crate) const MAX_BODY: usize = 16 * 1024 * 1024;
-pub(crate) const MAX_TOTAL: usize = 64 * 1024 * 1024;
+pub(crate) const MAX_BODY: usize = 16 * limits::MIB;
+pub(crate) const MAX_TOTAL: usize = 64 * limits::MIB;
 const MAX_RECORDS: usize = 512;
 
 #[derive(Debug, Clone)]

@@ -547,6 +547,7 @@ dependencies = [
  "impeccable-skills",
  "serde_json",
  "sha2",
+ "units-kit",
 ]
 
 [[package]]
@@ -563,6 +564,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tungstenite",
+ "units-kit",
  "url",
 ]
 
@@ -1538,6 +1540,12 @@ checksum = "5fd4f6878c9cb28d874b009da9e8d183b5abc80117c40bbd187a1fde336be6e8"
 dependencies = [
  "tinyvec",
 ]
+
+[[package]]
+name = "units-kit"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fd09977bf8681f7d31791eb30f836dcbaf962f976dcedbe735f6d298dfe728d"
 
 [[package]]
 name = "untrusted"

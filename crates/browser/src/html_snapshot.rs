@@ -19,10 +19,11 @@ use std::{
     thread::{self, JoinHandle},
     time::Duration,
 };
+use units::{bytes, limits};
 
 const MAX_FILES: usize = 1024;
-const MAX_FILE_BYTES: u64 = 64 * 1024 * 1024;
-const MAX_TOTAL_BYTES: usize = 128 * 1024 * 1024;
+const MAX_FILE_BYTES: u64 = 64 * bytes::MIB;
+const MAX_TOTAL_BYTES: usize = 128 * limits::MIB;
 
 pub struct SnapshotSelection {
     pub root: PathBuf,

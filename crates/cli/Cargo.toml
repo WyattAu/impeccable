@@ -20,6 +20,7 @@ impeccable-comp-verbs = { workspace = true }
 serde_json = { workspace = true }
 base64 = "0.22"
 sha2 = "0.10"
+units-kit = "0.2"
 
 [dev-dependencies]
 serde_json = { workspace = true }

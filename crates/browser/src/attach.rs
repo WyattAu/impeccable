@@ -32,6 +32,7 @@ use std::time::Duration;
 use impeccable_detect::cdp_endpoint::{is_loopback_host, CdpEndpoint};
 use impeccable_detect::engines::{EngineError, ScanOptions, UrlScan};
 use serde_json::Value;
+use units::limits;
 
 use crate::cdp::{connect_tcp, Browser, Page, Viewport};
 use crate::consent::ConsentReport;
@@ -215,7 +216,7 @@ fn http_get(authority: &str, path: &str) -> std::io::Result<(u16, String)> {
                 break;
             }
         }
-        if buf.len() > 16 * 1024 * 1024 {
+        if buf.len() > 16 * limits::MIB {
             break;
         }
     }

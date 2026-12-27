@@ -27,6 +27,7 @@ use serde_json::{json, Map, Value};
 use tungstenite::client::IntoClientRequest;
 use tungstenite::protocol::WebSocketConfig;
 use tungstenite::{Message, WebSocket};
+use units::limits;
 
 /// puppeteer's `launch` timeout (`timeout: 30000` in BrowserLauncher).
 const LAUNCH_TIMEOUT: Duration = Duration::from_secs(30);
@@ -500,8 +501,8 @@ impl Connection {
             .into_client_request()
             .map_err(|e| CdpError::new(format!("Bad DevTools endpoint {ws_url}: {e}")))?;
         let config = WebSocketConfig::default()
-            .max_message_size(Some(256 * 1024 * 1024))
-            .max_frame_size(Some(256 * 1024 * 1024));
+            .max_message_size(Some(256 * limits::MIB))
+            .max_frame_size(Some(256 * limits::MIB));
         let (ws, _response) =
             tungstenite::client::client_with_config(request, stream, Some(config)).map_err(
                 |e| CdpError::new(format!("WebSocket handshake with the browser failed: {e}")),

@@ -14,6 +14,7 @@ use std::{
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
+use units::{bytes, limits};
 
 fn request(stream: &TcpStream, key: &str) -> Result<(String, Value), String> {
     let mut reader = BufReader::new(stream.try_clone().map_err(|e| e.to_string())?);
@@ -197,7 +198,7 @@ pub fn serve(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                     if serde_json::to_vec(&response)
                         .map_err(|e| e.to_string())?
                         .len()
-                        > 64 * 1024 * 1024
+                        > 64 * limits::MIB
                     {
                         return Err("response budget exceeded".into());
                     }
@@ -317,10 +318,10 @@ fn saved(root: &std::path::Path, relative: &str) -> Result<Vec<u8>, String> {
         return Err("saved evidence is not a file".into());
     }
     let mut bytes = Vec::new();
-    file.take(64 * 1024 * 1024 + 1)
+    file.take(64 * bytes::MIB + 1)
         .read_to_end(&mut bytes)
         .map_err(|e| e.to_string())?;
-    if bytes.len() > 64 * 1024 * 1024 {
+    if bytes.len() > 64 * limits::MIB {
         return Err("saved evidence exceeds budget".into());
     }
     Ok(bytes)
@@ -422,10 +423,10 @@ impl RemoteEntryRenderer {
         stream.write_all(&body).map_err(|e| e.to_string())?;
         let mut bytes = Vec::new();
         stream
-            .take(64 * 1024 * 1024 + 8193)
+            .take(64 * bytes::MIB + 8193)
             .read_to_end(&mut bytes)
             .map_err(|e| e.to_string())?;
-        if bytes.len() > 64 * 1024 * 1024 + 8192 {
+        if bytes.len() > 64 * limits::MIB + 8192 {
             return Err("native capture response too large".into());
         }
         let split = bytes

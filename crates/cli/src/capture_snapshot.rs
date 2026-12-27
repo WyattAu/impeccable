@@ -3,6 +3,7 @@
 use impeccable_browser::html_snapshot::Connections;
 use impeccable_comp_verbs::asset_capture::capture_sha256 as hash;
 use serde_json::{json, Value};
+use units::{bytes, limits};
 /// Most raster regions one native capture measures in a frame. The browser
 /// adapter batches a frame's regions into one document and refuses a larger
 /// batch, so no native capture, in process or through the host service, ever
@@ -23,8 +24,8 @@ use std::{
 };
 
 const MAX_FILES: usize = 1024;
-const MAX_FILE_BYTES: u64 = 64 * 1024 * 1024;
-const MAX_TOTAL_BYTES: usize = 128 * 1024 * 1024;
+const MAX_FILE_BYTES: u64 = 64 * bytes::MIB;
+const MAX_TOTAL_BYTES: usize = 128 * limits::MIB;
 
 pub struct SnapshotSelection {
     pub root: PathBuf,
