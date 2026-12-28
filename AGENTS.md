@@ -109,3 +109,15 @@ Tags are per-component because the three components ship independently: `skill-v
 ## Contributor Notes
 
 Do not edit generated provider files directly unless you are intentionally patching generated output as part of a build-system change. Prefer fixing the root source in `skill/`, `scripts/`, or `cli/`, and `crates/` for runtime behavior, then regenerate artifacts for validation. Stage generated harness artifacts only for release/main-sync or build-system work.
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Product scope | `PRODUCT.md` |
+| Design canon | `DESIGN.md` |
+| Requirements | `REQUIREMENTS.md` |
+| CLI contract | `docs/CLI-CONTRACT.md` |
+| Engine spec | `docs/ENGINE.md` |
+| Engine version stamp | `ENGINE_VERSION` |
+| Runtime crates | `crates/` |
+| CLI source | `cli/` |

@@ -1,0 +1,12 @@
+# impeccable
+
+> `skill/` is the source of truth for the Impeccable skill: `SKILL.src.md`, `reference/`, `scripts/`, and `agents/`. `skill/scripts/` holds the launcher (`impeccable`, `impeccable.cmd`), the pinned engine `VERSION`, `command-metadata.json`, and the in-page live-mode JS. Every skill verb (`{{scripts_path}}/impeccable <verb>`) runs in the engine binary, built from this repo's Cargo workspace under `cr
+
+- [DESIGN.md](DESIGN.md)
+- [ENGINE_VERSION](ENGINE_VERSION)
+- [PRODUCT.md](PRODUCT.md)
+- [REQUIREMENTS.md](REQUIREMENTS.md)
+- [cli](cli/)
+- [crates](crates/)
+- [CLI-CONTRACT.md](docs/CLI-CONTRACT.md)
+- [ENGINE.md](docs/ENGINE.md)
